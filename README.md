@@ -1,5 +1,7 @@
 Trello Clone – Task Management System
+
 🛠️ Tecnologias utilizadas
+
 Java 17
 
 
@@ -24,9 +26,11 @@ Gradle
 
 🚀 Como rodar o projeto
 1. Subir pelo Docker
+   
 docker-compose up --build
 
 Têm a opção alternativa de subir pelo Gradle localmente (não usei)
+
 ./gradlew clean build
 ./gradlew bootRun
 
