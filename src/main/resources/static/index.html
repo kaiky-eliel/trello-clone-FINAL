@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trello Clone - Gerenciamento de Tarefas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Trello Clone</h1>
+            <nav class="nav">
+                <button id="logout-btn" class="btn btn-secondary">Sair</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Login/Register Modal -->
+        <div id="auth-modal" class="modal">
+            <div class="modal-content">
+                <h2 id="auth-title">Entrar</h2>
+                <form id="auth-form">
+                    <div class="form-group">
+                        <label for="username">Usuário:</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group" id="email-group" style="display: none;">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Senha:</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                </form>
+                <p class="auth-switch">
+                    Não tem conta? <a href="#" id="switch-to-register">Cadastre-se</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Boards Section -->
+        <section id="boards-section" class="section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Meus Quadros</h2>
+                    <button id="create-board-btn" class="btn btn-primary">Criar Quadro</button>
+                </div>
+                <div id="boards-container" class="boards-grid">
+                    <!-- Boards will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Board Detail Section -->
+        <section id="board-detail-section" class="section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="board-title">Nome do Quadro</h2>
+                    <div class="board-actions">
+                        <button id="create-list-btn" class="btn btn-primary">Criar Lista</button>
+                        <button id="back-to-boards-btn" class="btn btn-secondary">Voltar</button>
+                    </div>
+                </div>
+                <div id="lists-container" class="lists-container">
+                    <!-- Lists will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Create Board Modal -->
+    <div id="create-board-modal" class="modal">
+        <div class="modal-content">
+            <h2>Criar Novo Quadro</h2>
+            <form id="create-board-form">
+                <div class="form-group">
+                    <label for="board-name">Nome do Quadro:</label>
+                    <input type="text" id="board-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="board-description">Descrição:</label>
+                    <textarea id="board-description" name="description" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Criar</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('create-board-modal')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create List Modal -->
+    <div id="create-list-modal" class="modal">
+        <div class="modal-content">
+            <h2>Criar Nova Lista</h2>
+            <form id="create-list-form">
+                <div class="form-group">
+                    <label for="list-name">Nome da Lista:</label>
+                    <input type="text" id="list-name" name="name" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Criar</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('create-list-modal')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Card Modal -->
+    <div id="create-card-modal" class="modal">
+        <div class="modal-content">
+            <h2>Criar Novo Cartão</h2>
+            <form id="create-card-form">
+                <div class="form-group">
+                    <label for="card-title">Título:</label>
+                    <input type="text" id="card-title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="card-description">Descrição:</label>
+                    <textarea id="card-description" name="description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="card-status">Status:</label>
+                    <select id="card-status" name="status" required>
+                        <option value="TODO">A Fazer</option>
+                        <option value="IN_PROGRESS">Em Andamento</option>
+                        <option value="DONE">Concluído</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Criar</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('create-card-modal')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
